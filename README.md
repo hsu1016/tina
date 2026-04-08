@@ -111,6 +111,19 @@ uv run python main.py --skip-plots
 uv run python main.py --help
 ```
 
+## Configuration (設定檔修改)
+
+除了透過命令列參數，您也可以直接修改 `config.py` 來存取更多細節設定，或調整預設的系統行為：
+
+- **停用詞表 (`STOPWORDS`)**：
+  若想過濾特定字詞，可在 `config.py` 中的 `_GENERAL_STOPWORDS`（一般無意義詞）或 `_DOMAIN_STOPWORDS`（領域相關但無分析價值的詞）集合中加入該詞彙。
+- **預設 CSV 欄位名稱**：
+  可修改 `CONTENT_COLUMN` 與 `GROUP_COLUMN`，讓程式自動適應您的資料表，不必每次執行都在指令列中指定。
+- **過濾過短名詞**：
+  可更改 `MIN_NOUN_LENGTH` (預設為 2)，自動過濾掉單一字元的單字。
+- **字體與視覺化**：
+  若在 Mac 系統上圖表顯示亂碼，可將 `FONT_FAMILY` 改為 `'AppleGothic'`（或其他支援的字體），並可調整 `FIGURE_DPI` 改變圖片匯出的解析度。
+
 ## Project Structure
 
 ```
